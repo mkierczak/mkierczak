@@ -1,5 +1,34 @@
 [
  {
+  "title": "The Genetic Architecture of Behavior in the German Shepherd Dog",
+  "authors": [
+   "Voichita Dana Marinescu",
+   "Kenth Svartberg",
+   "Marcin Kierczak",
+   "Katarina Tengvall",
+   "Matteo Bianchi",
+   "Jagoda Jabłońska",
+   "Per Arvelius",
+   "Sharadha Sakthikumar",
+   "Fabiana Geraldo Farias",
+   "Asa E. Karlsson",
+   "Mats E. Pettersson",
+   "Erik Wilsson",
+   "Erling Strandberg",
+   "Åke A. Hedhammar",
+   "Kerstin Lindblad‐Toh"
+  ],
+  "journal": "Animal Genetics",
+  "year": 2026,
+  "date": "2026-11-10",
+  "volume": "57",
+  "issue": "6",
+  "pages": "e70221",
+  "doi": "10.1002/age.70221",
+  "citations": 0,
+  "type": "article"
+ },
+ {
   "title": "Decomposing polygenic risk of coronary artery disease into distinct biological processes",
   "authors": [
    "Jakub Morze",
@@ -13,7 +42,7 @@
    "Tino Ebbers",
    "J. Gustav Smith",
    "Rikard Landberg",
-   "Paul Franks",
+   "Paul W. Franks",
    "Tuuli Lappalainen",
    "Miriam S. Udler",
    "Clemens Wittenbecher"
@@ -25,7 +54,7 @@
   "issue": "",
   "pages": "",
   "doi": "10.64898/2026.10.08.26365088",
-  "citations": 0,
+  "citations": 1,
   "type": "preprint"
  },
  {
@@ -57,7 +86,35 @@
   "issue": "1",
   "pages": "e1010599",
   "doi": "10.1371/journal.pgen.1010599",
-  "citations": 9,
+  "citations": 11,
+  "type": "article"
+ },
+ {
+  "title": "Linked-read whole-genome sequencing resolves common and private structural variants in multiple myeloma",
+  "authors": [
+   "Lucía Peña‐Pérez",
+   "Nicolai Sebastian Frengen",
+   "Julia Hauenstein",
+   "Charlotte Gran",
+   "Charlotte Gustafsson",
+   "Jesper Eisfeldt",
+   "Marcin Kierczak",
+   "Fanny Taborsak-Lines",
+   "Remi‐André Olsen",
+   "Ann Wallblom",
+   "Aleksandra Krstić",
+   "Philip Ewels",
+   "Anna Lindstrand",
+   "Robert Månsson"
+  ],
+  "journal": "Blood Advances",
+  "year": 2022,
+  "date": "2022-08-30",
+  "volume": "6",
+  "issue": "17",
+  "pages": "5009–5023",
+  "doi": "10.1182/bloodadvances.2021006720",
+  "citations": 4,
   "type": "article"
  },
  {
@@ -83,7 +140,7 @@
   "issue": "1",
   "pages": "228",
   "doi": "10.1186/s12859-022-04757-0",
-  "citations": 49,
+  "citations": 63,
   "type": "article"
  },
  {
@@ -93,7 +150,7 @@
    "Jonas Nørskov Søndergaard",
    "Lucía Peña‐Pérez",
    "Shabnam Kharazi",
-   "Aleksandra Krstic",
+   "Aleksandra Krstić",
    "Stephan Meinke",
    "Laurent Schmied",
    "Nicolai Sebastian Frengen",
@@ -116,35 +173,7 @@
   "issue": "",
   "pages": "854312",
   "doi": "10.3389/fimmu.2022.854312",
-  "citations": 17,
-  "type": "article"
- },
- {
-  "title": "Linked-read whole-genome sequencing resolves common and private structural variants in multiple myeloma",
-  "authors": [
-   "Lucía Peña‐Pérez",
-   "Nicolai Sebastian Frengen",
-   "Julia Hauenstein",
-   "Charlotte Gran",
-   "Charlotte Gustafsson",
-   "Jesper Eisfeldt",
-   "Marcin Kierczak",
-   "Fanny Taborsak-Lines",
-   "Remi‐André Olsen",
-   "Ann Wallblom",
-   "Aleksandra Krstic",
-   "Philip Ewels",
-   "Anna Lindstrand",
-   "Robert Månsson"
-  ],
-  "journal": "Blood Advances",
-  "year": 2022,
-  "date": "2022-06-08",
-  "volume": "6",
-  "issue": "17",
-  "pages": "5009–5023",
-  "doi": "10.1182/bloodadvances.2021006720",
-  "citations": 3,
+  "citations": 18,
   "type": "article"
  },
  {
@@ -171,7 +200,7 @@
   "issue": "1",
   "pages": "2532",
   "doi": "10.1038/s41467-022-30208-8",
-  "citations": 22,
+  "citations": 26,
   "type": "article"
  },
  {
@@ -180,7 +209,7 @@
    "Lucía Peña‐Pérez",
    "Shabnam Kharazi",
    "Nicolai Sebastian Frengen",
-   "Aleksandra Krstic",
+   "Aleksandra Krstić",
    "Thibault Bouderlique",
    "Julia Hauenstein",
    "Minghui He",
@@ -205,7 +234,7 @@
   "issue": "",
   "pages": "880668",
   "doi": "10.3389/fimmu.2022.880668",
-  "citations": 11,
+  "citations": 12,
   "type": "article"
  },
  {
@@ -225,12 +254,12 @@
   ],
   "journal": "Molecular Ecology",
   "year": 2021,
-  "date": "2021-11-27",
+  "date": "2021-12-07",
   "volume": "31",
   "issue": "4",
   "pages": "1111–1127",
   "doi": "10.1111/mec.16291",
-  "citations": 18,
+  "citations": 21,
   "type": "article"
  },
  {
@@ -256,7 +285,7 @@
   "issue": "1",
   "pages": "16647",
   "doi": "10.1038/s41598-021-95936-1",
-  "citations": 18,
+  "citations": 26,
   "type": "article"
  },
  {
@@ -277,7 +306,7 @@
   "issue": "",
   "pages": "665618",
   "doi": "10.3389/fpls.2021.665618",
-  "citations": 26,
+  "citations": 36,
   "type": "article"
  },
  {
@@ -307,12 +336,12 @@
   ],
   "journal": "Nature Communications",
   "year": 2021,
-  "date": "2021-04-25",
+  "date": "2021-04-26",
   "volume": "12",
   "issue": "1",
   "pages": "2393",
   "doi": "10.1038/s41467-021-22386-8",
-  "citations": 133,
+  "citations": 144,
   "type": "article"
  },
  {
@@ -334,12 +363,12 @@
   ],
   "journal": "Molecular Biology and Evolution",
   "year": 2021,
-  "date": "2021-03-18",
+  "date": "2021-04-06",
   "volume": "38",
   "issue": "8",
   "pages": "3126–3143",
   "doi": "10.1093/molbev/msab086",
-  "citations": 56,
+  "citations": 60,
   "type": "article"
  },
  {
@@ -390,7 +419,7 @@
   "title": "Transcriptomes from German shepherd dogs reveal differences in immune activity between atopic dermatitis affected and control skin",
   "authors": [
    "Katarina Tengvall",
-   "Kerstin Bergvall",
+   "Kerstin Elisabet Bergvall",
    "Mia Olsson",
    "Brita Ardesjö-Lundgren",
    "Fabiana Geraldo Farias",
@@ -406,7 +435,7 @@
   "issue": "5",
   "pages": "315–323",
   "doi": "10.1007/s00251-020-01169-3",
-  "citations": 16,
+  "citations": 21,
   "type": "article"
  },
  {
@@ -429,7 +458,7 @@
   "issue": "1",
   "pages": "1303",
   "doi": "10.1038/s41598-020-58025-3",
-  "citations": 36,
+  "citations": 42,
   "type": "article"
  },
  {
@@ -460,12 +489,12 @@
   ],
   "journal": "Cancer Research",
   "year": 2018,
-  "date": "2018-05-03",
+  "date": "2018-07-01",
   "volume": "78",
   "issue": "13",
   "pages": "3421–3431",
   "doi": "10.1158/0008-5472.can-17-3558",
-  "citations": 92,
+  "citations": 101,
   "type": "article"
  },
  {
@@ -493,7 +522,7 @@
    "Katarina Tengvall",
    "Sergey V. Kozyrev",
    "Marcin Kierczak",
-   "Kerstin Bergvall",
+   "Kerstin Elisabet Bergvall",
    "Fabiana Farias",
    "Brita Ardesjö-Lundgren",
    "Mia Olsson",
@@ -512,7 +541,7 @@
   "issue": "1",
   "pages": "97",
   "doi": "10.1186/s12863-016-0404-3",
-  "citations": 10,
+  "citations": 15,
   "type": "article"
  },
  {
@@ -539,7 +568,7 @@
   "issue": "1",
   "pages": "299",
   "doi": "10.1186/s12864-016-2619-0",
-  "citations": 10,
+  "citations": 15,
   "type": "article"
  },
  {
@@ -568,12 +597,12 @@
   ],
   "journal": "Journal of Veterinary Internal Medicine",
   "year": 2016,
-  "date": "2016-01-27",
+  "date": "2016-03-01",
   "volume": "30",
   "issue": "2",
   "pages": "566–573",
   "doi": "10.1111/jvim.13829",
-  "citations": 13,
+  "citations": 17,
   "type": "article"
  },
  {
@@ -604,7 +633,7 @@
   "issue": "8",
   "pages": "e0134720",
   "doi": "10.1371/journal.pone.0134720",
-  "citations": 27,
+  "citations": 34,
   "type": "article"
  },
  {
@@ -629,7 +658,7 @@
   "issue": "23",
   "pages": "3830–3831",
   "doi": "10.1093/bioinformatics/btv426",
-  "citations": 21,
+  "citations": 26,
   "type": "article"
  },
  {
@@ -639,7 +668,7 @@
    "Katarina Tengvall",
    "Marcel Frankowiack",
    "Marcin Kierczak",
-   "Kerstin Bergvall",
+   "Kerstin Elisabet Bergvall",
    "Erik Axelsson",
    "Linda Tintle",
    "Eliane Marti",
@@ -656,7 +685,7 @@
   "issue": "7",
   "pages": "e0133844",
   "doi": "10.1371/journal.pone.0133844",
-  "citations": 28,
+  "citations": 32,
   "type": "article"
  },
  {
@@ -696,24 +725,6 @@
   "type": "article"
  },
  {
-  "title": "Towards discovering key factors in prediction of post-translational modifications",
-  "authors": [
-   "Marcin Tatjewski",
-   "Julian Zubek",
-   "Marcin Kierczak",
-   "Dariusz Plewczyński"
-  ],
-  "journal": "F1000Research",
-  "year": 2015,
-  "date": "2015-05-12",
-  "volume": "6",
-  "issue": "",
-  "pages": "",
-  "doi": "10.7490/f1000research.1097907.1",
-  "citations": 0,
-  "type": "article"
- },
- {
   "title": "Breed Differences in Natriuretic Peptides in Healthy Dogs",
   "authors": [
    "K. Sjöstrand",
@@ -743,12 +754,12 @@
   ],
   "journal": "Journal of Veterinary Internal Medicine",
   "year": 2014,
-  "date": "2014-02-04",
+  "date": "2014-03-01",
   "volume": "28",
   "issue": "2",
   "pages": "451–457",
   "doi": "10.1111/jvim.12310",
-  "citations": 53,
+  "citations": 71,
   "type": "article"
  },
  {
@@ -770,7 +781,7 @@
   "issue": "4",
   "pages": "820–830",
   "doi": "10.1039/c3mb70486f",
-  "citations": 53,
+  "citations": 60,
   "type": "article"
  },
  {
@@ -792,12 +803,12 @@
   ],
   "journal": "G3 Genes|Genomes|Genetics",
   "year": 2013,
-  "date": "2013-10-14",
+  "date": "2013-12-01",
   "volume": "3",
   "issue": "12",
   "pages": "2147–2149",
   "doi": "10.1534/g3.113.008623",
-  "citations": 8,
+  "citations": 11,
   "type": "article"
  },
  {
@@ -830,7 +841,7 @@
   "issue": "10",
   "pages": "e75242",
   "doi": "10.1371/journal.pone.0075242",
-  "citations": 15,
+  "citations": 19,
   "type": "article"
  },
  {
@@ -838,7 +849,7 @@
   "authors": [
    "Katarina Tengvall",
    "Marcin Kierczak",
-   "Kerstin Bergvall",
+   "Kerstin Elisabet Bergvall",
    "Mia Olsson",
    "Marcel Frankowiack",
    "Fabiana Farias",
@@ -857,7 +868,7 @@
   "issue": "5",
   "pages": "e1003475",
   "doi": "10.1371/journal.pgen.1003475",
-  "citations": 76,
+  "citations": 91,
   "type": "article"
  },
  {
@@ -876,7 +887,7 @@
   "issue": "5",
   "pages": "1322–1340",
   "doi": "10.1111/mec.12181",
-  "citations": 50,
+  "citations": 56,
   "type": "article"
  },
  {
@@ -896,7 +907,7 @@
   "issue": "",
   "pages": "21",
   "doi": "10.3389/fgene.2013.00021",
-  "citations": 15,
+  "citations": 18,
   "type": "article"
  },
  {
@@ -917,7 +928,7 @@
   "issue": "",
   "pages": "226",
   "doi": "10.3389/fgene.2013.00226",
-  "citations": 38,
+  "citations": 42,
   "type": "article"
  },
  {
@@ -934,7 +945,7 @@
    "Yvette M. Schlotter",
    "Ton Willemse",
    "Anke Hendricks",
-   "Kerstin Bergvall",
+   "Kerstin Elisabet Bergvall",
    "Åke A. Hedhammar",
    "Göran Andersson",
    "Kerstin Lindblad‐Toh",
@@ -950,7 +961,7 @@
   "issue": "6",
   "pages": "e39176",
   "doi": "10.1371/journal.pone.0039176",
-  "citations": 23,
+  "citations": 26,
   "type": "article"
  },
  {
@@ -968,7 +979,7 @@
   "issue": "",
   "pages": "BBI.S6247",
   "doi": "10.4137/bbi.s6247",
-  "citations": 10,
+  "citations": 11,
   "type": "article"
  },
  {
@@ -988,7 +999,7 @@
   "issue": "",
   "pages": "BBI.S3382",
   "doi": "10.4137/bbi.s3382",
-  "citations": 30,
+  "citations": 32,
   "type": "article"
  }
 ]

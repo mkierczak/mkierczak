@@ -1,5 +1,30 @@
 [
  {
+  "title": "Higher Order Interactions: Detection of Epistasis Using Machine Learning and Evolutionary Computation",
+  "year": 2013,
+  "doi": "10.1007/978-1-62703-447-0_24",
+  "authors": [
+   {
+    "name": "Ronald M. Nelson",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Örjan Carlborg",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   }
+  ]
+ },
+ {
   "title": "Monte Carlo Feature Selection and Interdependency Discovery in Supervised Classification",
   "year": 2009,
   "doi": "10.1007/978-3-642-05179-1_17",
@@ -59,67 +84,6 @@
    {
     "name": "Dariusz Plewczyński",
     "institutions": [
-     "University of Warsaw"
-    ]
-   }
-  ]
- },
- {
-  "title": "Higher Order Interactions: Detection of Epistasis Using Machine Learning and Evolutionary Computation",
-  "year": 2013,
-  "doi": "10.1007/978-1-62703-447-0_24",
-  "authors": [
-   {
-    "name": "Ronald M. Nelson",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Örjan Carlborg",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   }
-  ]
- },
- {
-  "title": "Computational Analysis of Molecular Interaction Networks Underlying Change of HIV-1 Resistance to Selected Reverse Transcriptase Inhibitors",
-  "year": 2010,
-  "doi": "10.4137/bbi.s6247",
-  "authors": [
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Uppsala University",
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Michał Dramiński",
-    "institutions": [
-     "Institute of Computer Science",
-     "Polish Academy of Sciences"
-    ]
-   },
-   {
-    "name": "Jacek Koronacki",
-    "institutions": [
-     "Institute of Computer Science",
-     "Polish Academy of Sciences"
-    ]
-   },
-   {
-    "name": "Jan Komorowski",
-    "institutions": [
-     "Uppsala University",
-     "Interdisciplinary Centre for Mathematical and Computational Modelling, University of Warsaw",
      "University of Warsaw"
     ]
    }
@@ -187,7 +151,43 @@
   ]
  },
  {
-  "title": "[Role of the adaptins, dynamin like GTP-ases and Rab proteins in metabolic disorders and various infections]",
+  "title": "Computational Analysis of Molecular Interaction Networks Underlying Change of HIV-1 Resistance to Selected Reverse Transcriptase Inhibitors",
+  "year": 2010,
+  "doi": "10.4137/bbi.s6247",
+  "authors": [
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Uppsala University",
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Michał Dramiński",
+    "institutions": [
+     "Institute of Computer Science",
+     "Polish Academy of Sciences"
+    ]
+   },
+   {
+    "name": "Jacek Koronacki",
+    "institutions": [
+     "Institute of Computer Science",
+     "Polish Academy of Sciences"
+    ]
+   },
+   {
+    "name": "Jan Komorowski",
+    "institutions": [
+     "Uppsala University",
+     "Interdisciplinary Centre for Mathematical and Computational Modelling, University of Warsaw",
+     "University of Warsaw"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Role of the adaptins, dynamin like GTP-ases and Rab proteins in metabolic disorders and various infections",
   "year": 2003,
   "doi": "",
   "authors": [
@@ -275,7 +275,7 @@
  {
   "title": "Towards discovering key factors in prediction of post-translational modifications",
   "year": 2015,
-  "doi": "10.7490/f1000research.1097907.1",
+  "doi": "",
   "authors": [
    {
     "name": "Marcin Tatjewski",
@@ -690,49 +690,6 @@
   ]
  },
  {
-  "title": "A Monte Carlo approach to modeling post-translational modification sites using local physicochemical properties",
-  "year": 2009,
-  "doi": "",
-  "authors": [
-   {
-    "name": "Marcin Kierczak",
-    "institutions": []
-   },
-   {
-    "name": "Dariusz Plewczyński",
-    "institutions": []
-   },
-   {
-    "name": "Gunnar K. A. Andersson",
-    "institutions": []
-   },
-   {
-    "name": "Samuel Lampa",
-    "institutions": []
-   },
-   {
-    "name": "Witold Remigiusz Rudnicki",
-    "institutions": []
-   },
-   {
-    "name": "Michał Dramiński",
-    "institutions": []
-   },
-   {
-    "name": "Jacek Koronacki",
-    "institutions": []
-   },
-   {
-    "name": "Krzysztof Ginalski",
-    "institutions": []
-   },
-   {
-    "name": "Jan Komorowski",
-    "institutions": []
-   }
-  ]
- },
- {
   "title": "DNA Metabarcoding for Quality Control of Basil, Oregano, and Paprika",
   "year": 2021,
   "doi": "10.3389/fpls.2021.665618",
@@ -779,6 +736,49 @@
   ]
  },
  {
+  "title": "A Monte Carlo approach to modeling post-translational modification sites using local physicochemical properties",
+  "year": 2009,
+  "doi": "",
+  "authors": [
+   {
+    "name": "Marcin Kierczak",
+    "institutions": []
+   },
+   {
+    "name": "Dariusz Plewczyński",
+    "institutions": []
+   },
+   {
+    "name": "Gunnar K. A. Andersson",
+    "institutions": []
+   },
+   {
+    "name": "Samuel Lampa",
+    "institutions": []
+   },
+   {
+    "name": "Witold Remigiusz Rudnicki",
+    "institutions": []
+   },
+   {
+    "name": "Michał Dramiński",
+    "institutions": []
+   },
+   {
+    "name": "Jacek Koronacki",
+    "institutions": []
+   },
+   {
+    "name": "Krzysztof Ginalski",
+    "institutions": []
+   },
+   {
+    "name": "Jan Komorowski",
+    "institutions": []
+   }
+  ]
+ },
+ {
   "title": "Transcriptomes from German shepherd dogs reveal differences in immune activity between atopic dermatitis affected and control skin",
   "year": 2020,
   "doi": "10.1007/s00251-020-01169-3",
@@ -791,7 +791,7 @@
     ]
    },
    {
-    "name": "Kerstin Bergvall",
+    "name": "Kerstin Elisabet Bergvall",
     "institutions": [
      "Swedish University of Agricultural Sciences"
     ]
@@ -846,6 +846,97 @@
   ]
  },
  {
+  "title": "Genome-Wide Analyses Suggest Mechanisms Involving Early B-Cell Development in Canine IgA Deficiency",
+  "year": 2015,
+  "doi": "10.1371/journal.pone.0133844",
+  "authors": [
+   {
+    "name": "Mia Olsson",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Katarina Tengvall",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Marcel Frankowiack",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Kerstin Elisabet Bergvall",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Erik Axelsson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Linda Tintle",
+    "institutions": []
+   },
+   {
+    "name": "Eliane Marti",
+    "institutions": [
+     "University of Bern"
+    ]
+   },
+   {
+    "name": "Petra J. Roosje",
+    "institutions": [
+     "University of Bern"
+    ]
+   },
+   {
+    "name": "Tosso Leeb",
+    "institutions": [
+     "University of Bern"
+    ]
+   },
+   {
+    "name": "Åke A. Hedhammar",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Lennart L G Hammarström",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Kerstin Lindblad‐Toh",
+    "institutions": [
+     "Broad Institute",
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   }
+  ]
+ },
+ {
   "title": "Genome-Wide Analysis in German Shepherd Dogs Reveals Association of a Locus on CFA 27 with Atopic Dermatitis",
   "year": 2013,
   "doi": "10.1371/journal.pgen.1003475",
@@ -864,7 +955,7 @@
     ]
    },
    {
-    "name": "Kerstin Bergvall",
+    "name": "Kerstin Elisabet Bergvall",
     "institutions": [
      "Swedish University of Agricultural Sciences"
     ]
@@ -939,15 +1030,37 @@
   ]
  },
  {
-  "title": "Genome-Wide Analyses Suggest Mechanisms Involving Early B-Cell Development in Canine IgA Deficiency",
-  "year": 2015,
-  "doi": "10.1371/journal.pone.0133844",
+  "title": "The ABCC4 gene is associated with pyometra in golden retriever dogs",
+  "year": 2021,
+  "doi": "10.1038/s41598-021-95936-1",
   "authors": [
    {
-    "name": "Mia Olsson",
+    "name": "Maja L. Arendt",
     "institutions": [
-     "Karolinska University Hospital",
-     "Karolinska Institutet"
+     "Uppsala University",
+     "University of Copenhagen",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Aime Ambrosen",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Tove Fall",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory",
+     "National Bioinformatics Infrastructure Sweden"
     ]
    },
    {
@@ -958,65 +1071,35 @@
     ]
    },
    {
-    "name": "Marcel Frankowiack",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Marcin Kierczak",
+    "name": "Jennifer R. S. Meadows",
     "institutions": [
      "Uppsala University",
      "Science for Life Laboratory"
     ]
    },
    {
-    "name": "Kerstin Bergvall",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Erik Axelsson",
+    "name": "Åsa Karlsson",
     "institutions": [
      "Uppsala University",
      "Science for Life Laboratory"
     ]
    },
    {
-    "name": "Linda Tintle",
-    "institutions": []
-   },
-   {
-    "name": "Eliane Marti",
-    "institutions": [
-     "University of Bern"
-    ]
-   },
-   {
-    "name": "Petra J. Roosje",
-    "institutions": [
-     "University of Bern"
-    ]
-   },
-   {
-    "name": "Tosso Leeb",
-    "institutions": [
-     "University of Bern"
-    ]
-   },
-   {
-    "name": "Åke A. Hedhammar",
+    "name": "Anne‐Sofie Lagerstedt",
     "institutions": [
      "Swedish University of Agricultural Sciences"
     ]
    },
    {
-    "name": "Lennart L G Hammarström",
+    "name": "Tomas F. Bergström",
     "institutions": [
-     "Karolinska University Hospital",
-     "Karolinska Institutet"
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Göran Andersson",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
     ]
    },
    {
@@ -1024,8 +1107,98 @@
     "institutions": [
      "Broad Institute",
      "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Ragnvi Hagman",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "cgmisc: enhanced genome-wide association analyses and visualization",
+  "year": 2015,
+  "doi": "10.1093/bioinformatics/btv426",
+  "authors": [
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Uppsala University",
      "Science for Life Laboratory",
-     "Massachusetts Institute of Technology"
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Jagoda Jabłońska",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Simon K. G. Forsberg",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Matteo Bianchi",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Katarina Tengvall",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Mats E. Pettersson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory",
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Veronika Scholz",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Jennifer R. S. Meadows",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Patric Jern",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Örjan Carlborg",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Kerstin Lindblad‐Toh",
+    "institutions": [
+     "Broad Institute",
+     "Uppsala University",
+     "Science for Life Laboratory"
     ]
    }
   ]
@@ -1128,181 +1301,6 @@
     "institutions": [
      "Uppsala University",
      "Science for Life Laboratory"
-    ]
-   }
-  ]
- },
- {
-  "title": "cgmisc: enhanced genome-wide association analyses and visualization",
-  "year": 2015,
-  "doi": "10.1093/bioinformatics/btv426",
-  "authors": [
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Jagoda Jabłońska",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Simon K. G. Forsberg",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Matteo Bianchi",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Katarina Tengvall",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Mats E. Pettersson",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Veronika Scholz",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Jennifer R. S. Meadows",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Patric Jern",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Örjan Carlborg",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Kerstin Lindblad‐Toh",
-    "institutions": [
-     "Broad Institute",
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "Massachusetts Institute of Technology"
-    ]
-   }
-  ]
- },
- {
-  "title": "The ABCC4 gene is associated with pyometra in golden retriever dogs",
-  "year": 2021,
-  "doi": "10.1038/s41598-021-95936-1",
-  "authors": [
-   {
-    "name": "Maja L. Arendt",
-    "institutions": [
-     "Uppsala University",
-     "University of Copenhagen",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Aime Ambrosen",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Tove Fall",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "National Bioinformatics Infrastructure Sweden"
-    ]
-   },
-   {
-    "name": "Katarina Tengvall",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Jennifer R. S. Meadows",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Åsa Karlsson",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Anne‐Sofie Lagerstedt",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Tomas F. Bergström",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Göran Andersson",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Kerstin Lindblad‐Toh",
-    "institutions": [
-     "Broad Institute",
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Ragnvi Hagman",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
     ]
    }
   ]
@@ -1699,7 +1697,9 @@
    {
     "name": "Marcin Kierczak",
     "institutions": [
-     "Science for Life Laboratory"
+     "Uppsala University",
+     "Science for Life Laboratory",
+     "National Bioinformatics Infrastructure Sweden"
     ]
    },
    {
@@ -1756,7 +1756,7 @@
     ]
    },
    {
-    "name": "Paul Franks",
+    "name": "Paul W. Franks",
     "institutions": [
      "Lund University"
     ]
@@ -1783,6 +1783,65 @@
      "Science for Life Laboratory",
      "Chalmers University of Technology"
     ]
+   }
+  ]
+ },
+ {
+  "title": "A risk haplotype within the PKP2 locus shows association to Canine Atopic Dermatitis and contains cell-type specific enhancers",
+  "year": 2015,
+  "doi": "",
+  "authors": [
+   {
+    "name": "Katarina Tengvall",
+    "institutions": []
+   },
+   {
+    "name": "Sergey V. Kozyrev",
+    "institutions": []
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": []
+   },
+   {
+    "name": "Kerstin Elisabet Bergvall",
+    "institutions": []
+   },
+   {
+    "name": "Fabiana Geraldo Farias",
+    "institutions": []
+   },
+   {
+    "name": "Brita Ardesjö-Lundgren",
+    "institutions": []
+   },
+   {
+    "name": "Eva Murén",
+    "institutions": []
+   },
+   {
+    "name": "Ragnvi Hagman",
+    "institutions": []
+   },
+   {
+    "name": "Tosso Leeb",
+    "institutions": []
+   },
+   {
+    "name": "Gerli Pielberg",
+    "institutions": []
+   },
+   {
+    "name": "Göran Andersson",
+    "institutions": []
+   },
+   {
+    "name": "Åke A. Hedhammar",
+    "institutions": []
+   },
+   {
+    "name": "Kerstin Lindblad‐Toh",
+    "institutions": []
    }
   ]
  },
@@ -1856,7 +1915,7 @@
     ]
    },
    {
-    "name": "Aleksandra Krstic",
+    "name": "Aleksandra Krstić",
     "institutions": [
      "Karolinska University Hospital"
     ]
@@ -1977,65 +2036,6 @@
   ]
  },
  {
-  "title": "A risk haplotype within the PKP2 locus shows association to Canine Atopic Dermatitis and contains cell-type specific enhancers",
-  "year": 2015,
-  "doi": "",
-  "authors": [
-   {
-    "name": "Katarina Tengvall",
-    "institutions": []
-   },
-   {
-    "name": "Sergey V. Kozyrev",
-    "institutions": []
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": []
-   },
-   {
-    "name": "Kerstin Bergvall",
-    "institutions": []
-   },
-   {
-    "name": "Fabiana Geraldo Farias",
-    "institutions": []
-   },
-   {
-    "name": "Brita Ardesjö-Lundgren",
-    "institutions": []
-   },
-   {
-    "name": "Eva Murén",
-    "institutions": []
-   },
-   {
-    "name": "Ragnvi Hagman",
-    "institutions": []
-   },
-   {
-    "name": "Tosso Leeb",
-    "institutions": []
-   },
-   {
-    "name": "Gerli Pielberg",
-    "institutions": []
-   },
-   {
-    "name": "Göran Andersson",
-    "institutions": []
-   },
-   {
-    "name": "Åke A. Hedhammar",
-    "institutions": []
-   },
-   {
-    "name": "Kerstin Lindblad‐Toh",
-    "institutions": []
-   }
-  ]
- },
- {
   "title": "Multiple regulatory variants located in cell type-specific enhancers within the PKP2 locus form major risk and protective haplotypes for canine atopic dermatitis in German shepherd dogs",
   "year": 2016,
   "doi": "10.1186/s12863-016-0404-3",
@@ -2062,7 +2062,7 @@
     ]
    },
    {
-    "name": "Kerstin Bergvall",
+    "name": "Kerstin Elisabet Bergvall",
     "institutions": [
      "Swedish University of Agricultural Sciences"
     ]
@@ -2228,8 +2228,7 @@
     "institutions": [
      "Broad Institute",
      "Uppsala University",
-     "Science for Life Laboratory",
-     "Massachusetts Institute of Technology"
+     "Science for Life Laboratory"
     ]
    },
    {
@@ -2248,6 +2247,114 @@
    {
     "name": "Gerli Pielberg",
     "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "The Genetic Architecture of Behavior in the German Shepherd Dog",
+  "year": 2026,
+  "doi": "10.1002/age.70221",
+  "authors": [
+   {
+    "name": "Voichita Dana Marinescu",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Kenth Svartberg",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Katarina Tengvall",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Matteo Bianchi",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Jagoda Jabłońska",
+    "institutions": [
+     "Uppsala University",
+     "Erasmus+"
+    ]
+   },
+   {
+    "name": "Per Arvelius",
+    "institutions": [
+     "Swedish Armed Forces"
+    ]
+   },
+   {
+    "name": "Sharadha Sakthikumar",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Fabiana Geraldo Farias",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Asa E. Karlsson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Mats E. Pettersson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Erik Wilsson",
+    "institutions": [
+     "Swedish Armed Forces"
+    ]
+   },
+   {
+    "name": "Erling Strandberg",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Åke A. Hedhammar",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Kerstin Lindblad‐Toh",
+    "institutions": [
+     "Broad Institute",
      "Uppsala University",
      "Science for Life Laboratory"
     ]
@@ -2329,7 +2436,7 @@
     ]
    },
    {
-    "name": "Kerstin Bergvall",
+    "name": "Kerstin Elisabet Bergvall",
     "institutions": [
      "Swedish University of Agricultural Sciences"
     ]
@@ -2505,6 +2612,162 @@
   ]
  },
  {
+  "title": "SETD2 Is Recurrently Mutated in Whole-Exome Sequenced Canine Osteosarcoma",
+  "year": 2018,
+  "doi": "10.1158/0008-5472.can-17-3558",
+  "authors": [
+   {
+    "name": "Sharadha Sakthikumar",
+    "institutions": [
+     "Broad Institute",
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Ingegerd Elvers",
+    "institutions": [
+     "Broad Institute",
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Jaegil Kim",
+    "institutions": [
+     "Broad Institute"
+    ]
+   },
+   {
+    "name": "Maja L. Arendt",
+    "institutions": [
+     "Uppsala University",
+     "University of Copenhagen",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Rachael J. Thomas",
+    "institutions": [
+     "North Carolina State University"
+    ]
+   },
+   {
+    "name": "Jason Turner-Maier",
+    "institutions": [
+     "Broad Institute"
+    ]
+   },
+   {
+    "name": "Ross Swofford",
+    "institutions": [
+     "Broad Institute"
+    ]
+   },
+   {
+    "name": "Jeremy Johnson",
+    "institutions": [
+     "Broad Institute"
+    ]
+   },
+   {
+    "name": "Steven E. Schumacher",
+    "institutions": [
+     "Broad Institute"
+    ]
+   },
+   {
+    "name": "Jessica Alföldi",
+    "institutions": [
+     "Broad Institute"
+    ]
+   },
+   {
+    "name": "Erik Axelsson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "C. Guillermo Couto",
+    "institutions": [
+     "The Ohio State University"
+    ]
+   },
+   {
+    "name": "William C. Kisseberth",
+    "institutions": [
+     "The Ohio State University"
+    ]
+   },
+   {
+    "name": "Mats E. Pettersson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Gad A. Getz",
+    "institutions": [
+     "Broad Institute",
+     "Harvard University",
+     "Massachusetts General Hospital"
+    ]
+   },
+   {
+    "name": "Jennifer R. S. Meadows",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Jaime F. Modiano",
+    "institutions": [
+     "University of Minnesota",
+     "Masonic Cancer Center"
+    ]
+   },
+   {
+    "name": "Matthew Breen",
+    "institutions": [
+     "North Carolina State University"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Karin Forsberg‐Nilsson",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Voichita Dana Marinescu",
+    "institutions": [
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   },
+   {
+    "name": "Kerstin Lindblad‐Toh",
+    "institutions": [
+     "Broad Institute",
+     "Uppsala University",
+     "Science for Life Laboratory"
+    ]
+   }
+  ]
+ },
+ {
   "title": "Thorough Investigation of a Canine Autoinflammatory Disease (AID) Confirms One Main Risk Locus and Suggests a Modifier Locus for Amyloidosis",
   "year": 2013,
   "doi": "10.1371/journal.pone.0075242",
@@ -2627,270 +2890,6 @@
     "institutions": [
      "Uppsala University",
      "Science for Life Laboratory"
-    ]
-   }
-  ]
- },
- {
-  "title": "FOXO Dictates Initiation of B Cell Development and Myeloid Restriction in Common Lymphoid Progenitors",
-  "year": 2022,
-  "doi": "10.3389/fimmu.2022.880668",
-  "authors": [
-   {
-    "name": "Lucía Peña‐Pérez",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Shabnam Kharazi",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Nicolai Sebastian Frengen",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Aleksandra Krstic",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Thibault Bouderlique",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Julia Hauenstein",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Minghui He",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Ece Somuncular",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Xiaoze Li Wang",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Carin I. M. Dahlberg",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Charlotte Gustafsson",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Ann-Sofie Johansson",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Julian Walfridsson",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Nadir Kadri",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Science for Life Laboratory",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Petter S. Woll",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "National Bioinformatics Infrastructure Sweden"
-    ]
-   },
-   {
-    "name": "Hong Qian",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Lisa S. Westerberg",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Sidinh Luc",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Robert Månsson",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Karolinska Institutet"
-    ]
-   }
-  ]
- },
- {
-  "title": "FOXO1 and FOXO3 Cooperatively Regulate Innate Lymphoid Cell Development",
-  "year": 2022,
-  "doi": "10.3389/fimmu.2022.854312",
-  "authors": [
-   {
-    "name": "Thuy T. Luu",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Jonas Nørskov Søndergaard",
-    "institutions": [
-     "Science for Life Laboratory",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Lucía Peña‐Pérez",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Shabnam Kharazi",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Aleksandra Krstic",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Stephan Meinke",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Laurent Schmied",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Nicolai Sebastian Frengen",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Yaser Heshmati",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "National Bioinformatics Infrastructure Sweden"
-    ]
-   },
-   {
-    "name": "Thibault Bouderlique",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Arnika Kathleen Wagner",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Charlotte Gustafsson",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Benedict J. Chambers",
-    "institutions": [
-     "Science for Life Laboratory",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Adnane Achour",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Science for Life Laboratory",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Claudia Kutter",
-    "institutions": [
-     "Science for Life Laboratory",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Petter Höglund",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Robert Månsson",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Nadir Kadri",
-    "institutions": [
-     "Karolinska University Hospital",
-     "Science for Life Laboratory",
-     "Karolinska Institutet"
     ]
    }
   ]
@@ -3050,150 +3049,382 @@
   ]
  },
  {
-  "title": "SETD2 Is Recurrently Mutated in Whole-Exome Sequenced Canine Osteosarcoma",
-  "year": 2018,
-  "doi": "10.1158/0008-5472.can-17-3558",
+  "title": "FOXO Dictates Initiation of B Cell Development and Myeloid Restriction in Common Lymphoid Progenitors",
+  "year": 2022,
+  "doi": "10.3389/fimmu.2022.880668",
   "authors": [
    {
-    "name": "Sharadha Sakthikumar",
+    "name": "Lucía Peña‐Pérez",
     "institutions": [
-     "Broad Institute",
-     "Uppsala University",
-     "Science for Life Laboratory"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Ingegerd Elvers",
+    "name": "Shabnam Kharazi",
     "institutions": [
-     "Broad Institute",
-     "Uppsala University",
-     "Science for Life Laboratory"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Jaegil Kim",
+    "name": "Nicolai Sebastian Frengen",
     "institutions": [
-     "Broad Institute"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Maja L. Arendt",
+    "name": "Aleksandra Krstić",
     "institutions": [
-     "Uppsala University",
-     "University of Copenhagen",
-     "Science for Life Laboratory"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Rachael J. Thomas",
+    "name": "Thibault Bouderlique",
     "institutions": [
-     "North Carolina State University"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Jason Turner-Maier",
+    "name": "Julia Hauenstein",
     "institutions": [
-     "Broad Institute"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Ross Swofford",
+    "name": "Minghui He",
     "institutions": [
-     "Broad Institute"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Jeremy Johnson",
+    "name": "Ece Somuncular",
     "institutions": [
-     "Broad Institute"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Steven E. Schumacher",
+    "name": "Xiaoze Li Wang",
     "institutions": [
-     "Broad Institute"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Jessica Alföldi",
+    "name": "Carin I. M. Dahlberg",
     "institutions": [
-     "Broad Institute"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Erik Axelsson",
+    "name": "Charlotte Gustafsson",
     "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "C. Guillermo Couto",
+    "name": "Ann-Sofie Johansson",
     "institutions": [
-     "Abbotsford Veterinary Clinic",
-     "The Ohio State University"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "William C. Kisseberth",
+    "name": "Julian Walfridsson",
     "institutions": [
-     "The Ohio State University"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Mats E. Pettersson",
+    "name": "Nadir Kadri",
     "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
+     "Karolinska University Hospital",
+     "Science for Life Laboratory",
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Gad A. Getz",
+    "name": "Petter S. Woll",
     "institutions": [
-     "Broad Institute",
-     "Harvard University",
-     "Massachusetts General Hospital"
-    ]
-   },
-   {
-    "name": "Jennifer R. S. Meadows",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Jaime F. Modiano",
-    "institutions": [
-     "University of Minnesota",
-     "Masonic Cancer Center"
-    ]
-   },
-   {
-    "name": "Matthew Breen",
-    "institutions": [
-     "North Carolina State University"
+     "Karolinska Institutet"
     ]
    },
    {
     "name": "Marcin Kierczak",
     "institutions": [
      "Uppsala University",
-     "Science for Life Laboratory"
+     "Science for Life Laboratory",
+     "National Bioinformatics Infrastructure Sweden"
     ]
    },
    {
-    "name": "Karin Forsberg‐Nilsson",
+    "name": "Hong Qian",
     "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
+     "Karolinska Institutet"
     ]
    },
    {
-    "name": "Voichita Dana Marinescu",
+    "name": "Lisa S. Westerberg",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Sidinh Luc",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Robert Månsson",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Karolinska Institutet"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "FOXO1 and FOXO3 Cooperatively Regulate Innate Lymphoid Cell Development",
+  "year": 2022,
+  "doi": "10.3389/fimmu.2022.854312",
+  "authors": [
+   {
+    "name": "Thuy T. Luu",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Jonas Nørskov Søndergaard",
+    "institutions": [
+     "Science for Life Laboratory",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Lucía Peña‐Pérez",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Shabnam Kharazi",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Aleksandra Krstić",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Stephan Meinke",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Laurent Schmied",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Nicolai Sebastian Frengen",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Yaser Heshmati",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
     "institutions": [
      "Uppsala University",
-     "Science for Life Laboratory"
+     "Science for Life Laboratory",
+     "National Bioinformatics Infrastructure Sweden"
+    ]
+   },
+   {
+    "name": "Thibault Bouderlique",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Arnika Kathleen Wagner",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Charlotte Gustafsson",
+    "institutions": [
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Benedict J. Chambers",
+    "institutions": [
+     "Science for Life Laboratory",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Adnane Achour",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Science for Life Laboratory",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Claudia Kutter",
+    "institutions": [
+     "Science for Life Laboratory",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Petter Höglund",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Robert Månsson",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Karolinska Institutet"
+    ]
+   },
+   {
+    "name": "Nadir Kadri",
+    "institutions": [
+     "Karolinska University Hospital",
+     "Science for Life Laboratory",
+     "Karolinska Institutet"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Breed Differences in Natriuretic Peptides in Healthy Dogs",
+  "year": 2014,
+  "doi": "10.1111/jvim.12310",
+  "authors": [
+   {
+    "name": "K. Sjöstrand",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Gerhard Wess",
+    "institutions": [
+     "Ludwig-Maximilians-Universität München"
+    ]
+   },
+   {
+    "name": "Ingrid Ljungvall",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Jens U. Häggström",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Anne‐Christine Merveille",
+    "institutions": [
+     "University of Liège"
+    ]
+   },
+   {
+    "name": "Maria E. Wiberg",
+    "institutions": [
+     "University of Helsinki"
+    ]
+   },
+   {
+    "name": "Vassiliki Gouni",
+    "institutions": [
+     "Inserm",
+     "École Nationale Vétérinaire d'Alfort",
+     "Université Paris-Est Créteil"
+    ]
+   },
+   {
+    "name": "Jakob L. Willesen",
+    "institutions": [
+     "University of Copenhagen"
+    ]
+   },
+   {
+    "name": "Sofia Hanås",
+    "institutions": []
+   },
+   {
+    "name": "Anne‐Sophie Lequarré",
+    "institutions": [
+     "University of Liège"
+    ]
+   },
+   {
+    "name": "L. Mejer Sørensen",
+    "institutions": [
+     "University of Copenhagen"
+    ]
+   },
+   {
+    "name": "Johanna Wolf",
+    "institutions": [
+     "University of Edinburgh"
+    ]
+   },
+   {
+    "name": "Laurent Tiret",
+    "institutions": [
+     "École Nationale Vétérinaire d'Alfort",
+     "Université Paris-Est Créteil",
+     "Institut National de la Recherche Agronomique"
+    ]
+   },
+   {
+    "name": "Marcin Kierczak",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Simon K. G. Forsberg",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
+    ]
+   },
+   {
+    "name": "Kathleen Mc Entee",
+    "institutions": [
+     "Université Libre de Bruxelles"
+    ]
+   },
+   {
+    "name": "Géraldine Battaille",
+    "institutions": [
+     "University of Liège"
+    ]
+   },
+   {
+    "name": "Eija H. Seppälä",
+    "institutions": [
+     "University of Helsinki"
     ]
    },
    {
@@ -3201,7 +3432,40 @@
     "institutions": [
      "Broad Institute",
      "Uppsala University",
-     "Science for Life Laboratory"
+     "Harvard University",
+     "Massachusetts Institute of Technology"
+    ]
+   },
+   {
+    "name": "Michel Georges",
+    "institutions": [
+     "University of Liège"
+    ]
+   },
+   {
+    "name": "Hannes Lohi",
+    "institutions": [
+     "University of Helsinki"
+    ]
+   },
+   {
+    "name": "Valérie Chetboul",
+    "institutions": [
+     "Inserm",
+     "École Nationale Vétérinaire d'Alfort",
+     "Université Paris-Est Créteil"
+    ]
+   },
+   {
+    "name": "Merete Fredholm",
+    "institutions": [
+     "University of Copenhagen"
+    ]
+   },
+   {
+    "name": "Katja Höglund",
+    "institutions": [
+     "Swedish University of Agricultural Sciences"
     ]
    }
   ]
@@ -3303,7 +3567,8 @@
    {
     "name": "Eija H. Seppälä",
     "institutions": [
-     "University of Helsinki"
+     "University of Helsinki",
+     "Folkhälsans Forskningscentrum"
     ]
    },
    {
@@ -3316,7 +3581,8 @@
    {
     "name": "Hannes Lohi",
     "institutions": [
-     "University of Helsinki"
+     "University of Helsinki",
+     "Folkhälsans Forskningscentrum"
     ]
    },
    {
@@ -3335,167 +3601,6 @@
    },
    {
     "name": "Jens U. Häggström",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   }
-  ]
- },
- {
-  "title": "Breed Differences in Natriuretic Peptides in Healthy Dogs",
-  "year": 2014,
-  "doi": "10.1111/jvim.12310",
-  "authors": [
-   {
-    "name": "K. Sjöstrand",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Gerhard Wess",
-    "institutions": [
-     "Ludwig-Maximilians-Universität München"
-    ]
-   },
-   {
-    "name": "Ingrid Ljungvall",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Jens U. Häggström",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Anne‐Christine Merveille",
-    "institutions": [
-     "University of Liège"
-    ]
-   },
-   {
-    "name": "Maria E. Wiberg",
-    "institutions": [
-     "University of Helsinki"
-    ]
-   },
-   {
-    "name": "Vassiliki Gouni",
-    "institutions": [
-     "Inserm",
-     "École Nationale Vétérinaire d'Alfort",
-     "Université Paris-Est Créteil"
-    ]
-   },
-   {
-    "name": "Jakob L. Willesen",
-    "institutions": [
-     "University of Copenhagen"
-    ]
-   },
-   {
-    "name": "Sofia Hanås",
-    "institutions": [
-     "Abbotsford Veterinary Clinic",
-     "Menescalia Centro Veterinario"
-    ]
-   },
-   {
-    "name": "Anne‐Sophie Lequarré",
-    "institutions": [
-     "University of Liège"
-    ]
-   },
-   {
-    "name": "L. Mejer Sørensen",
-    "institutions": [
-     "University of Copenhagen"
-    ]
-   },
-   {
-    "name": "Johanna Wolf",
-    "institutions": [
-     "University of Edinburgh"
-    ]
-   },
-   {
-    "name": "Laurent Tiret",
-    "institutions": [
-     "École Nationale Vétérinaire d'Alfort",
-     "Université Paris-Est Créteil",
-     "Institut National de la Recherche Agronomique"
-    ]
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Simon K. G. Forsberg",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Kathleen Mc Entee",
-    "institutions": [
-     "Université Libre de Bruxelles"
-    ]
-   },
-   {
-    "name": "Géraldine Battaille",
-    "institutions": [
-     "University of Liège"
-    ]
-   },
-   {
-    "name": "Eija H. Seppälä",
-    "institutions": [
-     "University of Helsinki"
-    ]
-   },
-   {
-    "name": "Kerstin Lindblad‐Toh",
-    "institutions": [
-     "Broad Institute",
-     "Uppsala University",
-     "Harvard University",
-     "Massachusetts Institute of Technology"
-    ]
-   },
-   {
-    "name": "Michel Georges",
-    "institutions": [
-     "University of Liège"
-    ]
-   },
-   {
-    "name": "Hannes Lohi",
-    "institutions": [
-     "University of Helsinki"
-    ]
-   },
-   {
-    "name": "Valérie Chetboul",
-    "institutions": [
-     "Inserm",
-     "École Nationale Vétérinaire d'Alfort",
-     "Université Paris-Est Créteil"
-    ]
-   },
-   {
-    "name": "Merete Fredholm",
-    "institutions": [
-     "University of Copenhagen"
-    ]
-   },
-   {
-    "name": "Katja Höglund",
     "institutions": [
      "Swedish University of Agricultural Sciences"
     ]
@@ -3641,9 +3746,7 @@
     "institutions": [
      "Broad Institute",
      "Uppsala University",
-     "Harvard University",
-     "Science for Life Laboratory",
-     "Massachusetts Institute of Technology"
+     "Science for Life Laboratory"
     ]
    },
    {
@@ -3964,481 +4067,6 @@
      "Swedish Museum of Natural History",
      "Centre for Palaeogenetics"
     ]
-   }
-  ]
- },
- {
-  "title": "Identification of genomic regions associated with phenotypic variation between dog breeds using selection mapping",
-  "year": 2011,
-  "doi": "10.1371/journal.pgen.1002316",
-  "authors": [
-   {
-    "name": "William Ollier",
-    "institutions": [
-     "Centre National de la Recherche Scientifique",
-     "Institut de génétique et de développement de Rennes",
-     "Université Rennes 1",
-     "Université de Rennes"
-    ]
-   },
-   {
-    "name": "Amaury Vaysse",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Abhirami Ratnakumar",
-    "institutions": [
-     "Centre National de la Recherche Scientifique",
-     "Institut de génétique et de développement de Rennes",
-     "Université Rennes 1",
-     "Université de Rennes"
-    ]
-   },
-   {
-    "name": "Thomas Derrien",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Erik Axelsson",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Gerli Pielberg",
-    "institutions": [
-     "Broad Institute",
-     "Massachusetts Institute of Technology"
-    ]
-   },
-   {
-    "name": "Snævar Sigurðsson",
-    "institutions": [
-     "Karolinska Institutet"
-    ]
-   },
-   {
-    "name": "Tove Fall",
-    "institutions": [
-     "University of Helsinki",
-     "Folkhälsans Forskningscentrum"
-    ]
-   },
-   {
-    "name": "Eija H. Seppälä",
-    "institutions": [
-     "Illumina (United States)"
-    ]
-   },
-   {
-    "name": "Mark S T Hansen",
-    "institutions": [
-     "Illumina (United States)"
-    ]
-   },
-   {
-    "name": "Cindy T. Lawley",
-    "institutions": [
-     "Broad Institute",
-     "Harvard University",
-     "Center for Systems Biology",
-     "Massachusetts Institute of Technology"
-    ]
-   },
-   {
-    "name": "Elinor K. Karlsson",
-    "institutions": [
-     "University of California, Davis"
-    ]
-   },
-   {
-    "name": "Danika L. Bannasch",
-    "institutions": [
-     "Estación Biológica de Doñana"
-    ]
-   },
-   {
-    "name": "Carles Vilà",
-    "institutions": [
-     "University of Helsinki",
-     "Folkhälsans Forskningscentrum"
-    ]
-   },
-   {
-    "name": "Hannes Lohi",
-    "institutions": [
-     "Centre National de la Recherche Scientifique",
-     "Institut de génétique et de développement de Rennes",
-     "Université Rennes 1",
-     "Université de Rennes"
-    ]
-   },
-   {
-    "name": "Francis Galibert",
-    "institutions": [
-     "University of Copenhagen"
-    ]
-   },
-   {
-    "name": "Merete Fredholm",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Jens U. Häggström",
-    "institutions": [
-     "Swedish University of Agricultural Sciences"
-    ]
-   },
-   {
-    "name": "Åke Hedhammar",
-    "institutions": [
-     "Centre National de la Recherche Scientifique",
-     "Institut de génétique et de développement de Rennes",
-     "Université Rennes 1",
-     "Université de Rennes"
-    ]
-   },
-   {
-    "name": "Catherine André",
-    "institutions": [
-     "Broad Institute",
-     "Uppsala University",
-     "Science for Life Laboratory",
-     "Massachusetts Institute of Technology"
-    ]
-   },
-   {
-    "name": "Kerstin Lindblad‐Toh",
-    "institutions": [
-     "Centre National de la Recherche Scientifique",
-     "Institut de génétique et de développement de Rennes",
-     "Université Rennes 1",
-     "Université de Rennes"
-    ]
-   },
-   {
-    "name": "Christophe Hitte",
-    "institutions": [
-     "Uppsala University",
-     "Science for Life Laboratory"
-    ]
-   },
-   {
-    "name": "Matthew T. Webster",
-    "institutions": []
-   },
-   {
-    "name": "Åke Hedhammar",
-    "institutions": []
-   },
-   {
-    "name": "Géraldine Battaille",
-    "institutions": []
-   },
-   {
-    "name": "Cécile Clercx",
-    "institutions": []
-   },
-   {
-    "name": "Tom Druet",
-    "institutions": []
-   },
-   {
-    "name": "Frédéric Farnir",
-    "institutions": []
-   },
-   {
-    "name": "Nathalie Faust",
-    "institutions": []
-   },
-   {
-    "name": "Michel Georges",
-    "institutions": []
-   },
-   {
-    "name": "Anne‐Sophie Lequarré",
-    "institutions": []
-   },
-   {
-    "name": "Anne Christine Merveille",
-    "institutions": []
-   },
-   {
-    "name": "Yukihide Momozawa",
-    "institutions": []
-   },
-   {
-    "name": "Marilou Ramos Pamplona",
-    "institutions": []
-   },
-   {
-    "name": "Dominique Peeters",
-    "institutions": []
-   },
-   {
-    "name": "Kerstin Ahlgren",
-    "institutions": []
-   },
-   {
-    "name": "Leif Andersson",
-    "institutions": []
-   },
-   {
-    "name": "Maja L. Arendt",
-    "institutions": []
-   },
-   {
-    "name": "Álvaro Martínez Barrio",
-    "institutions": []
-   },
-   {
-    "name": "Örjan Carlborg",
-    "institutions": []
-   },
-   {
-    "name": "Cecilia Johansson",
-    "institutions": []
-   },
-   {
-    "name": "Olle Kämpe",
-    "institutions": []
-   },
-   {
-    "name": "Jennifer R. S. Meadows",
-    "institutions": []
-   },
-   {
-    "name": "Katarina Tengvall",
-    "institutions": []
-   },
-   {
-    "name": "Göran Andersson",
-    "institutions": []
-   },
-   {
-    "name": "Susanne Björnerfeldt",
-    "institutions": []
-   },
-   {
-    "name": "Susanne Gustafsson",
-    "institutions": []
-   },
-   {
-    "name": "Hansson, Jeanette",
-    "institutions": []
-   },
-   {
-    "name": "Katja Höglund",
-    "institutions": []
-   },
-   {
-    "name": "Marcin Kierczak",
-    "institutions": []
-   },
-   {
-    "name": "Ingrid Ljungvall",
-    "institutions": []
-   },
-   {
-    "name": "Malin Melin",
-    "institutions": []
-   },
-   {
-    "name": "Katarina Sundberg",
-    "institutions": []
-   },
-   {
-    "name": "Lorna J. Kennedy",
-    "institutions": []
-   },
-   {
-    "name": "Jonathan Massey",
-    "institutions": []
-   },
-   {
-    "name": "Rothwell, Simon",
-    "institutions": []
-   },
-   {
-    "name": "Saija H K Ahonen",
-    "institutions": []
-   },
-   {
-    "name": "Marjo K. Hytönen",
-    "institutions": []
-   },
-   {
-    "name": "Kaisa Kyöstilä",
-    "institutions": []
-   },
-   {
-    "name": "Elisa Nevalainen",
-    "institutions": []
-   },
-   {
-    "name": "Majbritt Busk Madsen",
-    "institutions": []
-   },
-   {
-    "name": "Mette Sloth Mogensen",
-    "institutions": []
-   },
-   {
-    "name": "Céline Courtay",
-    "institutions": []
-   },
-   {
-    "name": "Cathryn S. Mellersh",
-    "institutions": []
-   },
-   {
-    "name": "Mike Starkey (2205052)",
-    "institutions": []
-   },
-   {
-    "name": "Stina Dahlgren",
-    "institutions": []
-   },
-   {
-    "name": "Frode Lingaas",
-    "institutions": []
-   },
-   {
-    "name": "Linn Mari Storengen",
-    "institutions": []
-   },
-   {
-    "name": "Anne Caroline Wiik",
-    "institutions": []
-   },
-   {
-    "name": "Kim M. Boerkamp",
-    "institutions": []
-   },
-   {
-    "name": "Hille Fieten",
-    "institutions": []
-   },
-   {
-    "name": "Peter A. J. Leegwater",
-    "institutions": []
-   },
-   {
-    "name": "Gerard R. Rutteman",
-    "institutions": []
-   },
-   {
-    "name": "Frank G. van Steenbeek",
-    "institutions": []
-   },
-   {
-    "name": "Tosso Leeb",
-    "institutions": []
-   },
-   {
-    "name": "Marta Owczarek‐Lipska",
-    "institutions": []
-   },
-   {
-    "name": "Jesús Aguirre‐Hernández",
-    "institutions": []
-   },
-   {
-    "name": "David Richard Sargan",
-    "institutions": []
-   },
-   {
-    "name": "Thomas, Anne",
-    "institutions": []
-   },
-   {
-    "name": "Valérie Chetboul",
-    "institutions": []
-   },
-   {
-    "name": "Vassiliki Gouni",
-    "institutions": []
-   },
-   {
-    "name": "Laurent Tiret",
-    "institutions": []
-   },
-   {
-    "name": "Briän Catchpole",
-    "institutions": []
-   },
-   {
-    "name": "Anke Hendricks",
-    "institutions": []
-   },
-   {
-    "name": "Armand Sánchez",
-    "institutions": []
-   },
-   {
-    "name": "Javier Quilez",
-    "institutions": []
-   },
-   {
-    "name": "Sean Callanan",
-    "institutions": []
-   },
-   {
-    "name": "Catherine Nolan",
-    "institutions": []
-   },
-   {
-    "name": "Joanna Dukes‐McEwan",
-    "institutions": []
-   },
-   {
-    "name": "Hannah Copeland-Stephenson",
-    "institutions": []
-   },
-   {
-    "name": "Claude Favrot",
-    "institutions": []
-   },
-   {
-    "name": "Gerhard Wess",
-    "institutions": []
-   },
-   {
-    "name": "Johanna Wolf",
-    "institutions": []
-   },
-   {
-    "name": "Millar, Kate",
-    "institutions": []
-   },
-   {
-    "name": "Anne Boland",
-    "institutions": []
-   },
-   {
-    "name": "Mark G. Lathrop",
-    "institutions": []
-   },
-   {
-    "name": "Diana Zélénika",
-    "institutions": []
-   },
-   {
-    "name": "Rupert J. Quinnell",
-    "institutions": []
-   },
-   {
-    "name": "U. Philipp",
-    "institutions": []
    }
   ]
  }
