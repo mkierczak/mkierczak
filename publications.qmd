@@ -41,6 +41,8 @@ The number of publications with at least 10 citations each. It is a simple, Goog
 
 *Metrics from Google Scholar, {{< var scholar.asof >}}.*
 
+<figure id="pub-chart" class="pub-chart" aria-label="Publications and citations per year"></figure>
+
 <div class="pub-controls">
   <label>Sort by
     <select id="pub-sort">
@@ -139,6 +141,32 @@ The number of publications with at least 10 citations each. It is a simple, Goog
       '<div class="pub-cites" title="Citations (OpenAlex)"><b>' + p.citations + "</b><span>cites</span></div></li>";
   }
 
+  function yearChart() {
+    var np = {}, nc = {}, y0 = 9999, y1 = 0;
+    pubs.forEach(function (p) { np[p.year] = (np[p.year] || 0) + 1; y0 = Math.min(y0, p.year); y1 = Math.max(y1, p.year); });
+    Object.keys(counts).forEach(function (d) { var c = counts[d]; Object.keys(c).forEach(function (y) { nc[y] = (nc[y] || 0) + c[y]; y1 = Math.max(y1, +y); }); });
+    var n = y1 - y0 + 1, W = 640, L = 8, R = 8, bw = (W - L - R) / n, PH = 96, GAP = 34, T = 18, now = new Date().getFullYear();
+    function panel(data, top, cls, label, unit) {
+      var max = 0, i, y, v, out = "";
+      for (y = y0; y <= y1; y++) max = Math.max(max, data[y] || 0);
+      out += '<text class="pc-lab" x="' + L + '" y="' + (top - 6) + '">' + label + "</text>";
+      for (y = y0; y <= y1; y++) {
+        v = data[y] || 0; i = y - y0;
+        var h = v ? Math.max(2, v / max * (PH - 14)) : 0, x = L + i * bw + 2;
+        if (v) {
+          out += '<rect class="' + cls + (y === now ? " pc-part" : "") + '" x="' + x.toFixed(1) + '" y="' + (top + PH - h).toFixed(1) + '" width="' + (bw - 4).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="1.5"><title>' + y + ": " + v + " " + unit + (v === 1 ? "" : "s") + (y === now ? " (year to date)" : "") + "</title></rect>" +
+                 '<text class="pc-val" x="' + (x + (bw - 4) / 2).toFixed(1) + '" y="' + (top + PH - h - 3).toFixed(1) + '" text-anchor="middle">' + v + "</text>";
+        }
+      }
+      return out + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (top + PH) + '" y2="' + (top + PH) + '"/>';
+    }
+    var H = T + PH + GAP + PH + 18, ticks = "";
+    for (var y = y0; y <= y1; y++) if ((y - y0) % 2 === 0 || y === y1) ticks += '<text class="pc-tick" x="' + (L + (y - y0) * bw + bw / 2).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + y + "</text>";
+    document.getElementById("pub-chart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Publications per year and citations per year, ' + y0 + " to " + y1 + '">' +
+      panel(np, T, "pc-pub", "Publications per year", "publication") + panel(nc, T + PH + GAP, "pc-cit", "Citations per year", "citation") + ticks + "</svg>" +
+      "<figcaption>Publications from the list below; citations summed over all papers (OpenAlex, per-year data from 2012). " + now + " is the year to date.</figcaption>";
+  }
+
   function render() {
     var q = document.getElementById("pub-search").value.toLowerCase().trim();
     var mode = document.getElementById("pub-sort").value;
@@ -168,7 +196,7 @@ The number of publications with at least 10 citations each. It is a simple, Goog
 
   function optional(url) { return fetch(url).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
   Promise.all([fetch("publications.json").then(function (r) { return r.json(); }), optional("paper-notes.json"), optional("publication-counts.json")]).then(function (res) {
-    pubs = res[0]; notes = res[1]; counts = res[2]; render();
+    pubs = res[0]; notes = res[1]; counts = res[2]; yearChart(); render();
   }).catch(function () {
     document.getElementById("pub-list").innerHTML = '<li class="pub-loading">Could not load the list. See <a href="https://scholar.google.com/citations?user=ebOBIL4AAAAJ">Google Scholar</a>.</li>';
   });

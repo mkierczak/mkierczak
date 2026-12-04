@@ -305,6 +305,17 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .contact a { font-size: 1.25rem; }
 
 /* Publications list */
+.pub-chart { margin: 1.4rem 0 .4rem; }
+.pub-chart svg { width: 100%; height: auto; display: block; }
+.pub-chart rect.pc-pub { fill: var(--accent); }
+.pub-chart rect.pc-cit { fill: var(--gold); }
+.pub-chart rect.pc-part { opacity: .5; }
+.pub-chart line { stroke: var(--rule); }
+.pub-chart text { font-family: "Inter", sans-serif; fill: var(--muted); }
+.pub-chart .pc-lab { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.pub-chart .pc-val { font-size: 9px; }
+.pub-chart .pc-tick { font-size: 9.5px; }
+.pub-chart figcaption { font-size: .78rem; color: var(--muted); margin-top: .3rem; }
 .pub-controls { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin: 1.5rem 0 .5rem; font-family: "Inter", sans-serif; font-size: .82rem; }
 .pub-controls select, .pub-controls input { font: inherit; padding: .4rem .7rem; border: 1px solid var(--rule); background: var(--card); color: inherit; border-radius: 3px; }
 .pub-controls input { flex: 1; min-width: 12rem; }
