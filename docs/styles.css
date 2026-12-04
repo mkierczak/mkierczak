@@ -326,6 +326,8 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .pub-title { font-weight: 500; }
 .pub-doi { font-size: .85rem; color: var(--muted); word-break: break-all; }
 .pub .me { font-weight: 700; color: inherit; }
+#net-updated { margin: .2rem 0 0; }
+#net-updated .tag { font-family: "Inter", sans-serif; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--gold); padding: .1rem .55rem; border-radius: 999px; color: var(--muted); }
 .pub .tag { font-family: "Inter", sans-serif; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--gold); padding: .05rem .4rem; border-radius: 999px; margin-left: .3rem; }
 .au-toggle { font-family: "Inter", sans-serif; font-size: .7rem; border: 0; background: none; color: var(--accent); cursor: pointer; text-decoration: underline; padding: 0; }
 .pub-cites { text-align: center; line-height: 1.1; }

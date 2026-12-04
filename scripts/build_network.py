@@ -4,7 +4,7 @@
 Inputs: publication-network.json (scripts/fetch_publications.py),
 research.qmd (DOIs under each theme) and network-extra.json (hand-edited).
 """
-import collections, itertools, json, re
+import collections, datetime, itertools, json, os, re
 
 ME = "Marcin Kierczak"
 extra = json.load(open("network-extra.json"))
@@ -88,5 +88,10 @@ ids = {n["id"] for n in nodes}
 assert len(ids) == len(nodes), "duplicate node ids"
 assert all(l["source"] in ids and l["target"] in ids for l in links)
 others = {a: {"n": n, "year": last[a]} for a, n in sorted(papers.items()) if a not in people}
-json.dump({"nodes": nodes, "links": links, "others": others}, open("network.json", "w"), ensure_ascii=False, separators=(",", ":"))
+out = {"nodes": nodes, "links": links, "others": others}
+# "updated" is the date the network last changed, so a monthly run with no new data does not open a PR
+prev = json.load(open("network.json")) if os.path.exists("network.json") else {}
+same = all(prev.get(k) == out[k] for k in out)
+out["updated"] = prev["updated"] if same and prev.get("updated") else datetime.date.today().isoformat()
+json.dump(out, open("network.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(nodes), "nodes,", len(links), "links;", len(people), "co-authors,", len(insts), "institutions,", len(themes), "themes")
