@@ -83,7 +83,6 @@ Co-authors of two or more papers, the institutions they mostly work at, my resea
 <div id="net" class="net" role="img" aria-label="Network graph of scientific collaborators, institutions, research themes and RaukR teachers"></div>
 <p id="net-info" class="net-info" aria-live="polite"></p>
 <p id="net-note"><em></em></p>
-<p id="net-updated" hidden><span class="tag"></span></p>
 
 ## Tools & languages
 Day-to-day, I work with:
@@ -288,12 +287,8 @@ Day-to-day, I work with:
     });
     select("people");
     var people = g.nodes.filter(function (n) { return n.type === "person"; }).length;
-    if (g.updated) {
-      var u = document.getElementById("net-updated");
-      u.querySelector(".tag").textContent = "Network updated " + new Date(g.updated + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"});
-      u.hidden = false;
-    }
-    document.querySelector("#net-note em").textContent = people + " co-authors of two or more of my " + g.nodes[0].papers + " publications (including book chapters and conference papers); lines between co-authors need two or more shared papers. Data from OpenAlex.";
+    var upd = g.updated ? ", updated " + new Date(g.updated + "T00:00:00").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric"}) : "";
+    document.querySelector("#net-note em").textContent = people + " co-authors of two or more of my " + g.nodes[0].papers + " publications (including book chapters and conference papers); lines between co-authors need two or more shared papers. Data from OpenAlex" + upd + ".";
   }).catch(function () { sec.parentNode.hidden = true; document.getElementById("net-note").hidden = true; });
 })();
 </script>
