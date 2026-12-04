@@ -2,8 +2,7 @@
 title: "Statistics from the beginning: more than two samples"
 description: "Fifth in a series on statistical tests: why many pairwise tests are a bad idea, and how ANOVA, Tukey's test and the Kruskal–Wallis test compare several groups."
 author: "Marcin Kierczak"
-date: 2026-11-13
-draft: true
+date: 2026-12-04
 image: preview.png
 categories: [statistics, R, teaching, series]
 execute:

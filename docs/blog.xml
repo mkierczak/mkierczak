@@ -10,7 +10,682 @@
 <atom:link href="https://kierczak.net/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Marcin Kierczak, PhD — Training and Industry Outreach Coordinator and Data Scientist at NBIS and Associate Professor of Bioinformatics / SciLifeLab, Uppsala, Sweden.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Tue, 24 Nov 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 03 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Statistics from the beginning: more than two samples</title>
+  <dc:creator>Marcin Kierczak</dc:creator>
+  <link>https://kierczak.net/posts/stats-5-many-samples/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="series-tag">
+<p>Series · <em>Statistics from the beginning</em> · Part 5</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this series
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This series is adapted from my 2017 lecture notes, <em>Introduction to Statistical Tests</em> (<a href="../../assets/docs/statests.pdf">original PDF</a>). <a href="../../posts/stats-4-two-samples/index.html">Part 4</a> compared two samples. Here we compare <strong>three or more</strong>.</p>
+</div>
+</div>
+<section id="why-not-just-run-many-t-tests" class="level2">
+<h2 class="anchored" data-anchor-id="why-not-just-run-many-t-tests">Why not just run many t-tests?</h2>
+<p>With three diets there are three pairs to compare, with five diets ten, with ten diets forty-five. It is tempting to run a <img src="https://latex.codecogs.com/png.latex?t">-test on every pair. The trouble is that each test carries its own 5% risk of a false positive, and these risks add up.</p>
+<p>We can measure that. Below we draw three groups from the <em>same</em> population, so that every difference is pure chance, run all three pairwise tests, and record how often at least one of them comes out “significant”:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># A shared look for the figures in this series</span></span>
+<span id="cb1-4">accent <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#8c2f39"</span>; gold <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#b08d4a"</span>; ink <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#5d6070"</span></span>
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_set</span>(</span>
+<span id="cb1-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-7">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.background =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_rect</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#FFFDF8"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>),</span>
+<span id="cb1-8">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb1-9">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.major =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#EEEAE0"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>),</span>
+<span id="cb1-10">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.title.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"plot"</span>)</span>
+<span id="cb1-11">)</span></code></pre></div></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>)</span>
+<span id="cb2-2">any_hit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">replicate</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5000</span>, {</span>
+<span id="cb2-3">  g <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">matrix</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ncol =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># three groups, same population</span></span>
+<span id="cb2-4">  p <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(g[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], g[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>])<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>p.value,</span>
+<span id="cb2-5">         <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(g[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], g[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>])<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>p.value,</span>
+<span id="cb2-6">         <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t.test</span>(g[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>], g[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>])<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>p.value)</span>
+<span id="cb2-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">any</span>(p <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.05</span>)</span>
+<span id="cb2-8">})</span>
+<span id="cb2-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(any_hit)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1194</code></pre>
+</div>
+</div>
+<p>Instead of the nominal 5%, we reject a true null hypothesis in roughly one experiment in eight or nine. This is the <strong>multiple comparisons problem</strong>, and it grows quickly with the number of groups. The cure is to start with <strong>one overall test</strong> of whether the groups differ at all, and only then, if it is significant, look at which pairs differ, with a correction.</p>
+</section>
+<section id="analysis-of-variance" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-of-variance">Analysis of variance</h2>
+<p>Take three diets and 30 ewes on each, recording weight gain. The groups have the same variance but different means:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">51</span>)</span>
+<span id="cb4-2">diets <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb4-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">diet =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"B"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"C"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">each =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>)),</span>
+<span id="cb4-4">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">kg   =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.6</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5.4</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>))</span>
+<span id="cb4-5">)</span></code></pre></div></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(diets, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(diet, kg)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_boxplot</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d8cfba"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">outlier.shape =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_jitter</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> accent, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.12</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">alpha =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.8</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb5-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Diet"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Winter weight gain (kg)"</span>)</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://kierczak.net/posts/stats-5-many-samples/index_files/figure-html/diet-plot-1.png" class="img-fluid figure-img" alt="Box plots with jittered points for the weight gain of three diets; the medians rise from A to C." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Analysis of variance (ANOVA)</strong> compares the means of several groups by comparing two sources of variation: how far the group means are from each other (<em>between-group</em> variance) and how far individuals are from their own group’s mean (<em>within-group</em> variance). The test statistic is their ratio,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AF%20=%20%5Cfrac%7B%5Ctext%7Bvariance%20between%20groups%7D%7D%7B%5Ctext%7Bvariance%20within%20groups%7D%7D.%0A"></p>
+<p>If all groups share one mean, the ratio is close to 1. If at least one group differs, the between-group part grows and so does <img src="https://latex.codecogs.com/png.latex?F">. The null hypothesis is that all group means are equal; the alternative is only that <em>at least one</em> differs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">fit <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aov</span>(kg <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> diet, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> diets)</span>
+<span id="cb6-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(fit)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)  
+diet         2  16.45   8.226   3.692 0.0289 *
+Residuals   87 193.86   2.228                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>A small p-value tells us the means are not all equal, but not <em>which</em> differ. For that we use a <strong>post-hoc</strong> test. <strong>Tukey’s honest significant differences</strong> compares all pairs while keeping the overall error rate at 5%:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">TukeyHSD</span>(fit)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = kg ~ diet, data = diets)
+
+$diet
+         diff        lwr      upr     p adj
+B-A 0.6064274 -0.3126098 1.525465 0.2625699
+C-A 1.0426448  0.1236075 1.961682 0.0221567
+C-B 0.4362174 -0.4828199 1.355255 0.4972401</code></pre>
+</div>
+</div>
+<p>Each row is one pair, with the estimated difference, a confidence interval that has already been widened to account for the multiple comparisons, and an adjusted p-value. Only diets A and C differ significantly. The overall test could tell us that <em>something</em> differs, while the pairwise comparisons, which have to be more conservative, pin it down to the pair with the largest gap.</p>
+<section id="assumptions" class="level3">
+<h3 class="anchored" data-anchor-id="assumptions">Assumptions</h3>
+<p>ANOVA assumes that residuals are roughly normal and that all groups have <strong>equal variances</strong>. Two classical tests check the second assumption. <strong>Bartlett’s test</strong> is more powerful but sensitive to non-normality. <strong>Levene’s test</strong> is more robust: it runs an ANOVA on how far each observation is from its group’s median.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bartlett.test</span>(kg <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> diet, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> diets)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Bartlett test of homogeneity of variances
+
+data:  kg by diet
+Bartlett's K-squared = 0.74919, df = 2, p-value = 0.6876</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># Levene's (Brown–Forsythe) test: ANOVA on absolute deviations from the group median</span></span>
+<span id="cb12-2">dev <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(diets<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>kg <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ave</span>(diets<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>kg, diets<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>diet, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">FUN =</span> median))</span>
+<span id="cb12-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anova</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(dev <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> diets<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>diet))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: dev
+           Df Sum Sq Mean Sq F value Pr(&gt;F)
+diets$diet  2  0.766  0.3830  0.3619 0.6974
+Residuals  87 92.080  1.0584               </code></pre>
+</div>
+</div>
+<p>Here neither test finds a difference in variances, so the plain ANOVA is appropriate. If it did, <code>oneway.test(kg ~ diet, data = diets)</code> gives a <em>Welch ANOVA</em> that does not assume equal variances, much as Welch’s <img src="https://latex.codecogs.com/png.latex?t">-test does for two groups.</p>
+</section>
+</section>
+<section id="when-the-assumptions-fail-kruskalwallis" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-assumptions-fail-kruskalwallis">When the assumptions fail: Kruskal–Wallis</h2>
+<p>Consider now the parasite egg counts of three treatments. Counts are skewed, and in such data the variance tends to grow with the mean:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">52</span>)</span>
+<span id="cb14-2">eggs <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb14-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">treatment =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rep</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"control"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drug 1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drug 2"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">each =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>),</span>
+<span id="cb14-4">                     <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"control"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drug 1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"drug 2"</span>)),</span>
+<span id="cb14-5">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">count     =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rlnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rlnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.6</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rlnorm</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.9</span>))</span>
+<span id="cb14-6">)</span>
+<span id="cb14-7"></span>
+<span id="cb14-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bartlett.test</span>(count <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> treatment, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> eggs)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Bartlett test of homogeneity of variances
+
+data:  count by treatment
+Bartlett's K-squared = 35.682, df = 2, p-value = 1.786e-08</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1">dev <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abs</span>(eggs<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>count <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ave</span>(eggs<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>count, eggs<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">FUN =</span> median))</span>
+<span id="cb16-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">anova</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(dev <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> eggs<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Response: dev
+               Df  Sum Sq Mean Sq F value   Pr(&gt;F)   
+eggs$treatment  2  124194   62097  5.2462 0.007061 **
+Residuals      87 1029779   11837                    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p>Both tests detect unequal variances. The non-parametric counterpart of one-way ANOVA is the <strong>Kruskal–Wallis test</strong>. It ranks all observations together and asks whether the groups’ average ranks differ:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">kruskal.test</span>(count <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> treatment, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> eggs)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  count by treatment
+Kruskal-Wallis chi-squared = 21.533, df = 2, p-value = 2.109e-05</code></pre>
+</div>
+</div>
+<p>A small p-value means that not all samples come from the same population. As with ANOVA, it does not say which differ, so we follow up with pairwise Wilcoxon tests and correct the p-values for multiplicity. Holm’s method is uniformly better than the older Bonferroni correction and just as simple:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pairwise.wilcox.test</span>(eggs<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>count, eggs<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>treatment, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">p.adjust.method =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"holm"</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using Wilcoxon rank sum exact test 
+
+data:  eggs$count and eggs$treatment 
+
+       control drug 1
+drug 1 0.0676  -     
+drug 2 1.6e-05 0.0026
+
+P value adjustment method: holm </code></pre>
+</div>
+</div>
+<p>Drug 2 differs from both the control and drug 1. Drug 1 is not distinguishable from the control at the 5% level, although its adjusted p-value is not far above it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(eggs, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(treatment, count)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb22-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_boxplot</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d8cfba"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> ink, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">outlier.shape =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb22-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_jitter</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> accent, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.12</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">alpha =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.8</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb22-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_y_log10</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb22-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Eggs per gram (log scale)"</span>)</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://kierczak.net/posts/stats-5-many-samples/index_files/figure-html/eggs-plot-1.png" class="img-fluid figure-img" alt="Box plots of egg counts on a log scale for control, drug 1 and drug 2; counts fall from control to drug 2." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next</h2>
+<p>So far the data were measurements. Next we turn to <strong>counts and proportions</strong>, which need a different family of tests, based on the <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> statistic. We begin by building the <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> distribution ourselves, by simulation.</p>
+<div class="series-nav">
+<p><a href="../../blog.html#category=series" class="btn-pill">All parts in this series</a></p>
+<p>Previous: <a href="../../posts/stats-4-two-samples/index.html">comparing two samples</a>. Next in the series: tests for proportions.</p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>statistics</category>
+  <category>R</category>
+  <category>teaching</category>
+  <category>series</category>
+  <guid>https://kierczak.net/posts/stats-5-many-samples/</guid>
+  <pubDate>Thu, 03 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://kierczak.net/posts/stats-5-many-samples/preview.png" medium="image" type="image/png" height="103" width="144"/>
+</item>
 <item>
   <title>Statistics from the beginning: comparing two samples</title>
   <dc:creator>Marcin Kierczak</dc:creator>

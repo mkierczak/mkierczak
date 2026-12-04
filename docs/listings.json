@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/index.html",
+    "listing": "/blog.html",
     "items": [
+      "/posts/stats-5-many-samples/index.html",
       "/posts/stats-4-two-samples/index.html",
       "/posts/german-shepherd-behaviour-genes/index.html",
       "/posts/stats-3-hypothesis-one-sample/index.html",
@@ -18,8 +19,9 @@
     ]
   },
   {
-    "listing": "/blog.html",
+    "listing": "/index.html",
     "items": [
+      "/posts/stats-5-many-samples/index.html",
       "/posts/stats-4-two-samples/index.html",
       "/posts/german-shepherd-behaviour-genes/index.html",
       "/posts/stats-3-hypothesis-one-sample/index.html",

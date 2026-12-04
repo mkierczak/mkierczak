@@ -9,51 +9,23 @@
     <lastmod>2026-10-16T17:12:01.431Z</lastmod>
   </url>
   <url>
+    <loc>https://kierczak.net/posts/stats-5-many-samples/index.html</loc>
+    <lastmod>2026-12-04T08:49:36.289Z</lastmod>
+  </url>
+  <url>
     <loc>https://kierczak.net/posts/stats-3-hypothesis-one-sample/index.html</loc>
-    <lastmod>2026-11-02T13:19:53.550Z</lastmod>
+    <lastmod>2026-11-27T11:48:15.681Z</lastmod>
   </url>
   <url>
     <loc>https://kierczak.net/posts/stats-1-location-spread/index.html</loc>
-    <lastmod>2026-10-23T13:09:35.465Z</lastmod>
+    <lastmod>2026-11-27T11:48:15.679Z</lastmod>
   </url>
   <url>
-    <loc>https://kierczak.net/posts/karyoploter-23andme/index.html</loc>
-    <lastmod>2026-10-16T10:44:38.982Z</lastmod>
+    <loc>https://kierczak.net/posts/glamorous-ggplot2/index.html</loc>
+    <lastmod>2026-10-16T17:11:30.617Z</lastmod>
   </url>
   <url>
-    <loc>https://kierczak.net/posts/german-shepherd-behaviour-genes/index.html</loc>
-    <lastmod>2026-11-20T17:44:09.785Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/posts/archive-rtl-acars-osx/index.html</loc>
-    <lastmod>2026-10-17T19:37:39.196Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/posts/archive-genome-assembly-mapping/index.html</loc>
-    <lastmod>2026-10-17T19:37:39.196Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/index.html</loc>
-    <lastmod>2026-10-16T17:17:30.570Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/cv.html</loc>
-    <lastmod>2026-10-18T16:57:36.921Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/blog.html</loc>
-    <lastmod>2026-10-16T17:12:01.431Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/contact.html</loc>
-    <lastmod>2026-10-16T17:12:01.431Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/impressum.html</loc>
-    <lastmod>2026-10-27T18:04:01.449Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kierczak.net/posts/archive-bash-ssh-basics/index.html</loc>
+    <loc>https://kierczak.net/posts/archive-variance-controlling-genes/index.html</loc>
     <lastmod>2026-10-17T19:37:39.196Z</lastmod>
   </url>
   <url>
@@ -61,12 +33,44 @@
     <lastmod>2026-10-19T09:09:42.543Z</lastmod>
   </url>
   <url>
-    <loc>https://kierczak.net/posts/archive-variance-controlling-genes/index.html</loc>
+    <loc>https://kierczak.net/posts/archive-bash-ssh-basics/index.html</loc>
     <lastmod>2026-10-17T19:37:39.196Z</lastmod>
   </url>
   <url>
-    <loc>https://kierczak.net/posts/glamorous-ggplot2/index.html</loc>
-    <lastmod>2026-10-16T17:11:30.617Z</lastmod>
+    <loc>https://kierczak.net/impressum.html</loc>
+    <lastmod>2026-10-27T18:04:01.449Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/contact.html</loc>
+    <lastmod>2026-10-16T17:12:01.431Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/blog.html</loc>
+    <lastmod>2026-10-16T17:12:01.431Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/cv.html</loc>
+    <lastmod>2026-10-18T16:57:36.921Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/index.html</loc>
+    <lastmod>2026-10-16T17:17:30.570Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/posts/archive-genome-assembly-mapping/index.html</loc>
+    <lastmod>2026-10-17T19:37:39.196Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/posts/archive-rtl-acars-osx/index.html</loc>
+    <lastmod>2026-10-17T19:37:39.196Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/posts/german-shepherd-behaviour-genes/index.html</loc>
+    <lastmod>2026-11-20T17:44:09.785Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kierczak.net/posts/karyoploter-23andme/index.html</loc>
+    <lastmod>2026-10-16T10:44:38.982Z</lastmod>
   </url>
   <url>
     <loc>https://kierczak.net/posts/plague-sim/index.html</loc>
@@ -74,11 +78,11 @@
   </url>
   <url>
     <loc>https://kierczak.net/posts/stats-2-covariance-correlation/index.html</loc>
-    <lastmod>2026-11-01T15:47:19.922Z</lastmod>
+    <lastmod>2026-11-27T11:48:15.680Z</lastmod>
   </url>
   <url>
     <loc>https://kierczak.net/posts/stats-4-two-samples/index.html</loc>
-    <lastmod>2026-11-25T20:14:26.538Z</lastmod>
+    <lastmod>2026-11-27T11:48:15.682Z</lastmod>
   </url>
   <url>
     <loc>https://kierczak.net/research.html</loc>
