@@ -1,4 +1,9 @@
 {
+ "10.1002/age.70221": {
+  "theme": "gwas",
+  "summary": "Working and show German Shepherds are one breed, bred for different jobs for over a hundred years. We compared 373 dogs, genotyped on a SNP array and scored with the Swedish Dog Mentality Assessment, to see whether that difference in personality is visible in the genome.",
+  "finding": "The dogs split genetically into working and show types, and working dogs are bolder. Of 40 traits tested, 28 had significant associations, including signals near TCF4, which is also linked to neuroticism in people, and a large colour-related peak near ASIP."
+ },
  "10.64898/2026.10.08.26365088": {
   "theme": "gwas",
   "summary": "A single polygenic risk score for coronary artery disease says how much risk someone carries, not why. The authors split 526 risk variants into eight biological processes, using their links to 78 related traits, and built a separate risk score for each.",
