@@ -10,7 +10,528 @@
 <atom:link href="https://kierczak.net/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Marcin Kierczak, PhD — Training and Industry Outreach Coordinator and Data Scientist at NBIS and Associate Professor of Bioinformatics / SciLifeLab, Uppsala, Sweden.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Thu, 03 Dec 2026 23:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Statistics from the beginning: counts, proportions and the χ² statistic</title>
+  <dc:creator>Marcin Kierczak</dc:creator>
+  <link>https://kierczak.net/posts/stats-6-proportions/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="series-tag">
+<p>Series · <em>Statistics from the beginning</em> · Part 6</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>About this series
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This series is adapted from my 2017 lecture notes, <em>Introduction to Statistical Tests</em> (<a href="../../assets/docs/statests.pdf">original PDF</a>). <a href="../../posts/stats-5-many-samples/index.html">Part 5</a> compared several groups of measurements. Now we switch to <strong>counts and proportions</strong>.</p>
+</div>
+</div>
+<section id="when-the-data-are-counts" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-data-are-counts">When the data are counts</h2>
+<p>Not all data are measurements. Sometimes we count how many animals are healthy and how many are sick, how many voters say yes and how many say no, how many bacterial colonies are of one species or another. Such data are <strong>counts in categories</strong>, and the natural questions are about proportions: is the proportion of “yes” answers what we expect? Do two groups have the same proportion?</p>
+<p>A large family of tests for this setting rests on the <strong><img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> statistic</strong> (chi-squared). It compares the counts we <em>observed</em> in each category with those we would <em>expect</em> if the null hypothesis were true:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cchi%5E2%20=%20%5Csum_%7B%5Ctext%7Bcategories%7D%7D%20%5Cfrac%7B(O%20-%20E)%5E2%7D%7BE%7D.%0A"></p>
+<p>If observed and expected counts agree, every term is near zero. The more they disagree, the larger the statistic grows. What we need to turn it into a test is its distribution under <img src="https://latex.codecogs.com/png.latex?H_0">, and we can build that ourselves.</p>
+</section>
+<section id="building-the-χ²-distribution-by-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="building-the-χ²-distribution-by-simulation">Building the χ² distribution by simulation</h2>
+<p>Suppose a population of voters is split 50:50 between “yes” and “no”. We poll 200 people, count the “yes” answers, compute <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> against the expected 100 and 100, and then repeat the poll 10,000 times:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># A shared look for the figures in this series</span></span>
+<span id="cb1-4">accent <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#8c2f39"</span>; gold <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#b08d4a"</span>; ink <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#5d6070"</span></span>
+<span id="cb1-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_set</span>(</span>
+<span id="cb1-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme_minimal</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">base_size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-7">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.background =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_rect</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#FFFDF8"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>),</span>
+<span id="cb1-8">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.minor =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb1-9">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid.major =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_line</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#EEEAE0"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.3</span>),</span>
+<span id="cb1-10">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot.title.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"plot"</span>)</span>
+<span id="cb1-11">)</span></code></pre></div></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>)</span>
+<span id="cb2-2">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">200</span></span>
+<span id="cb2-3">p_yes <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span></span>
+<span id="cb2-4"></span>
+<span id="cb2-5">yes  <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rbinom</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10000</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">prob =</span> p_yes)          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 10,000 polls of 200 people</span></span>
+<span id="cb2-6">chi2 <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> (yes <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> p_yes)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> p_yes) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span>             <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># "yes" cell</span></span>
+<span id="cb2-7">        ((n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> yes) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> p_yes))<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> p_yes))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># "no" cell</span></span>
+<span id="cb2-8"></span>
+<span id="cb2-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">quantile</span>(chi2, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># the value exceeded in only 5% of polls</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> 95% 
+3.92 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qchisq</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">df =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># theory</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.841459</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(chi2), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(chi2)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-2">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_histogram</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">after_stat</span>(density)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">bins =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>,</span>
+<span id="cb6-3">                 <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#d8cfba"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#FFFDF8"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">stat_function</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fun =</span> dchisq, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">args =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">df =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> accent, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xintercept =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qchisq</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> gold, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"dashed"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-6">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coord_cartesian</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlim =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylim =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">expression</span>(chi<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Density"</span>,</span>
+<span id="cb6-8">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"A simulated chi-squared distribution and the theoretical curve"</span>,</span>
+<span id="cb6-9">       <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">subtitle =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Dashed line: the 95th percentile, 3.84"</span>)</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://kierczak.net/posts/stats-6-proportions/index_files/figure-html/chi-plot-1.png" class="img-fluid figure-img" alt="Histogram of simulated chi-squared values, heavily concentrated near zero with a long right tail, with the theoretical chi-squared density with one degree of freedom drawn over it and a vertical line at the 95th percentile." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Most simulated values are close to zero, as we would expect: the proportion in a sample usually lands close to the proportion in the population. A few polls come out far from 50:50, which gives the long right tail. The red curve is the theoretical <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> distribution with <strong>one degree of freedom</strong> (two categories minus one), and the simulation agrees with it well. The simulated cutoff lands close to the theoretical 3.84. The histogram is a little uneven because, for a given number of respondents, the statistic can only take certain discrete values.</p>
+<p>This gives us the recipe. Compute <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> for the data, and if it exceeds the 95th percentile (3.84 for one degree of freedom) reject <img src="https://latex.codecogs.com/png.latex?H_0">, accepting that we will be wrong in 5% of the cases where <img src="https://latex.codecogs.com/png.latex?H_0"> is true. The degrees of freedom depend on the number of categories, and the right-hand tail area is the p-value.</p>
+</section>
+<section id="testing-one-proportion" class="level2">
+<h2 class="anchored" data-anchor-id="testing-one-proportion">Testing one proportion</h2>
+<p>A Petri plate was left open in the main hall of the university for a while, then incubated for 40 hours at 37 °C. We counted 100 colonies of <em>Escherichia coli</em> and 30 of <em>Staphylococcus epidermidis</em>, so <em>S. epidermidis</em> makes up 30 of 130 colonies, about 23%. A reference study reports that it should account for 25% of the bacteria in such places. Is our plate consistent with that?</p>
+<p>(We disregard all the usual complications: other bacteria that prefer different temperatures, no replicates, and so on.)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">prop.test</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">130</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">p =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    1-sample proportions test with continuity correction
+
+data:  30 out of 130, null probability 0.25
+X-squared = 0.1641, df = 1, p-value = 0.6854
+alternative hypothesis: true p is not equal to 0.25
+95 percent confidence interval:
+ 0.1633709 0.3144264
+sample estimates:
+        p 
+0.2307692 </code></pre>
+</div>
+</div>
+<p><code>prop.test()</code> takes the number of “successes”, the number of trials, and the hypothesised proportion. The p-value is large, so the plate gives no reason to doubt that the true share is 25%. The confidence interval is more informative: it says the true proportion could plausibly lie anywhere between about 16% and 31%. With so few colonies, the data are consistent with many values.</p>
+<p>For small counts there is an <strong>exact</strong> alternative that does not rely on the <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> approximation, the binomial test:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">binom.test</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">30</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">130</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">p =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>p.value</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6856527</code></pre>
+</div>
+</div>
+<p>The two agree here. The <img src="https://latex.codecogs.com/png.latex?%5Cchi%5E2"> approximation is the one to avoid when expected counts are very small (a common rule of thumb says below 5 in any category).</p>
+</section>
+<section id="how-precise-is-a-poll" class="level2">
+<h2 class="anchored" data-anchor-id="how-precise-is-a-poll">How precise is a poll?</h2>
+<p>Newspapers love exit polls. Suppose 55 of 100 people questioned say they will vote for a candidate. Does that mean the candidate wins?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">prop.test</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">55</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>)</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    1-sample proportions test with continuity correction
+
+data:  55 out of 100, null probability 0.5
+X-squared = 0.81, df = 1, p-value = 0.3681
+alternative hypothesis: true p is not equal to 0.5
+95 percent confidence interval:
+ 0.4475426 0.6485719
+sample estimates:
+   p 
+0.55 </code></pre>
+</div>
+</div>
+<p>The test of <img src="https://latex.codecogs.com/png.latex?H_0">: <img src="https://latex.codecogs.com/png.latex?p%20=%200.5"> has a large p-value, and the 95% confidence interval runs from about 45% to 65%. A lead of 5 percentage points in a sample of 100 is no lead at all. How does the width of the interval shrink as the sample grows? Keeping the observed share at 55%:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1">n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">400</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1000</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4000</span>)</span>
+<span id="cb13-2">ci <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">t</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(n, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(k) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">prop.test</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.55</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> k), k)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>conf.int))</span>
+<span id="cb13-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">n =</span> n, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">lower =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(ci[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">upper =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(ci[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>], <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>),</span>
+<span id="cb13-4">           <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(ci[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> ci[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     n lower upper width
+1  100 0.448 0.649 0.201
+2  400 0.500 0.599 0.100
+3 1000 0.519 0.581 0.063
+4 4000 0.534 0.565 0.031</code></pre>
+</div>
+</div>
+<p>The interval narrows only as the <em>square root</em> of the sample size: to halve it, you need four times as many respondents. For the 55% to be distinguishable from 50% we need a sample of roughly a thousand or more.</p>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next</h2>
+<p>We have tested a single proportion against a known value. In the next part we compare <strong>several proportions</strong>, check whether observed counts fit an expected distribution (is the die fair?), and test whether two categorical variables are independent.</p>
+<div class="series-nav">
+<p><a href="../../blog.html#category=series" class="btn-pill">All parts in this series</a></p>
+<p>Previous: <a href="../../posts/stats-5-many-samples/index.html">more than two samples</a>. Next in the series: goodness-of-fit and independence.</p>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <category>statistics</category>
+  <category>R</category>
+  <category>teaching</category>
+  <category>series</category>
+  <guid>https://kierczak.net/posts/stats-6-proportions/</guid>
+  <pubDate>Sun, 13 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://kierczak.net/posts/stats-6-proportions/preview.png" medium="image" type="image/png" height="103" width="144"/>
+</item>
 <item>
   <title>Statistics from the beginning: more than two samples</title>
   <dc:creator>Marcin Kierczak</dc:creator>

@@ -2,8 +2,7 @@
 title: "Statistics from the beginning: counts, proportions and the χ² statistic"
 description: "Sixth in a series on statistical tests: building the χ² distribution by simulation, and testing a proportion with the exact binomial and prop.test."
 author: "Marcin Kierczak"
-date: 2026-11-20
-draft: true
+date: 2026-12-14
 image: preview.png
 categories: [statistics, R, teaching, series]
 execute:
