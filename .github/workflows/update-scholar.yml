@@ -1,0 +1,32 @@
+name: Update Google Scholar metrics
+
+on:
+  schedule:
+    - cron: "11 6 1 * *"   # 1st of each month, 06:11 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/fetch_scholar.py
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/update-scholar
+          add-paths: _variables.yml
+          commit-message: "Update Google Scholar metrics"
+          title: "Update Google Scholar metrics"
+          body: |
+            Automated read of the public Scholar profile (only `_variables.yml` changes).
+
+            After merging, run `quarto render publications.qmd` and `quarto render cv.qmd`, then commit `docs/`. The CV PDF needs xelatex and the Georgia font, so it cannot be built here.
+          delete-branch: true
